@@ -56,8 +56,9 @@ RUN wget https://github.com/Kitware/CMake/releases/download/v4.0.0/cmake-4.0.0-l
 # HDMapping version to benchmark: a branch, tag or commit. Pinned to a commit: with a
 # branch name Docker reuses its cached clone and silently keeps an older HDMapping.
 # PRESET and SKIP_FIRST_FILE (docker_session_run-hdmapping-lio.sh) need skip_first_file,
-# in HDMapping since 6fb1db2.
-ARG HDMAPPING_REF=5d43160dcbe8316853de9118dc52ec5bfffd36d2
+# in HDMapping since 6fb1db2. Pinned to v0.107.1: 0.107.0 (5d43160) regressed
+# (HDMapping #650 reverts it; HUMANOID-LIO Chamfer 7.6 m with 0.107.0, 0.065 m with v0.107.1).
+ARG HDMAPPING_REF=438cbb99b6a578e9843d161235eced2e2e885572
 
 WORKDIR /workspace
 RUN git clone --recursive https://github.com/MapsHD/HDMapping.git && \
